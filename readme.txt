@@ -1,11 +1,11 @@
 === jQuery Hover Footnotes ===
 Contributors: Lance
-Donate link: http://restoredisrael.org/blog/1055/donations/
+Donate link: https://gatheredin.one/1055/donations/
 Tags: footnotes, jquery, popup, hover
 Requires at least: 2.8
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 2.2
+Stable tag: 2.3
 
 
 
@@ -118,6 +118,10 @@ added a scrollbar.  For small popups, made popup box shrink to fit text.
 
 = 2.2 =
 * Added a "Settings" link on the Plugins list page, next to Activate/Deactivate.
+
+
+= 2.3 =
+* Updated the donation link to gatheredin.one and fixed a relative-URL bug on the admin panel's donate link.
 
 
 == Upgrade Notice ==
