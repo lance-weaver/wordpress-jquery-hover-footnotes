@@ -5,7 +5,7 @@ Tags: footnotes, jquery, popup, hover
 Requires at least: 2.8
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 2.1
+Stable tag: 2.2
 
 
 
@@ -114,6 +114,10 @@ added a scrollbar.  For small popups, made popup box shrink to fit text.
 * Escaped all admin panel output.
 * Updated to work with the latest versions of WordPress.
 * Made footnotes more mobile friendly (tap to open/close popup on touch devices).
+
+
+= 2.2 =
+* Added a "Settings" link on the Plugins list page, next to Activate/Deactivate.
 
 
 == Upgrade Notice ==

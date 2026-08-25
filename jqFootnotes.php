@@ -5,7 +5,7 @@ Plugin Name: JQuery Hover Footnotes
 Plugin URI: http://restoredisrael.org/blog/961/footnote-plugin-test-page/
 Description: Lets you add footnotes with qualifiers of your choosing, then dynamically displays them when you hover over (desktop) or tap (mobile).
 Author: Lance Weaver
-Version: 2.1
+Version: 2.2
 License: GPLv2
 */
 
@@ -16,6 +16,9 @@ the Free Software Foundation; version 2 of the License.
 see readme.txt for more licence info
 based on GNU code from YaFootnotes wordpress plugin. (c) stratosg, http://www.stratos.me
 see http://codex.wordpress.org/Administration_Menus for edit guidance
+
+CHANGELOG v2.2
+- Added a "Settings" link on the Plugins list page, next to Activate/Deactivate.
 
 CHANGELOG v2.1
 - Security fix: added nonce verification (check_admin_referer) and capability
@@ -62,6 +65,17 @@ if ( is_admin() ) {
     add_action( 'admin_menu', 'jqFootnotes_add_options' );
 
 } // end is_admin()
+
+
+// ── PLUGIN LIST "SETTINGS" LINK ──────────────────────────────────────────────
+
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'jqFootnotes_plugin_action_links' );
+function jqFootnotes_plugin_action_links( $links ) {
+    $settings_url  = admin_url( 'options-general.php?page=' . basename( __FILE__ ) );
+    $settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings' ) . '</a>';
+    array_unshift( $links, $settings_link );
+    return $links;
+}
 
 
 function jqFootnotes_options_subpanel() {
@@ -179,14 +193,14 @@ function jqFootnotes_enqueue_assets() {
             'footnote_js',
             plugins_url( '/footnote-voodoo.js', __FILE__ ),
             array( 'jquery' ),
-            '2.1',
+            '2.2',
             true   // load in footer — avoids render-blocking and ensures DOM is ready
         );
         wp_enqueue_style(
             'footnote_css',
             plugins_url( '/footnote-voodoo.css', __FILE__ ),
             array(),
-            '2.1'
+            '2.2'
         );
     }
 }
