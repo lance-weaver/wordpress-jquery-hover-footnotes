@@ -3,14 +3,15 @@ Contributors: Lance
 Donate link: http://restoredisrael.org/blog/1055/donations/
 Tags: footnotes, jquery, popup, hover
 Requires at least: 2.8
-Tested up to: 6.9.4
-Stable tag: trunk
+Tested up to: 7.1
+Requires PHP: 5.6
+Stable tag: 2.1
 
 
 
 == Description ==
 
-JQuery Hover Footnotes lets you add footnotes with qualifiers of you're choosing, then dynamically displays them on hover-over. So you can easily add footnotes to a post by wrapping them in qualifiers, then they will dynamically display in a jQuery hover popup when the user mouses-over the footnote link.  There is also a settings page where you can change options like the footnote formatting.
+JQuery Hover Footnotes lets you add footnotes with qualifiers of your choosing, then dynamically displays them on hover-over. So you can easily add footnotes to a post by wrapping them in qualifiers, then they will dynamically display in a jQuery hover popup when the user mouses-over the footnote link.  There is also a settings page where you can change options like the footnote formatting.
 
 
 **Features**
@@ -109,13 +110,15 @@ added a scrollbar.  For small popups, made popup box shrink to fit text.
 
 
 = 2.1 =
-* Updated to work with the latest versions of wordpress
-* Made footnotes more mobile friendly
+* Security fix: added nonce verification and a capability check before saving settings, closing a CSRF issue that allowed unauthenticated changes to plugin options.
+* Escaped all admin panel output.
+* Updated to work with the latest versions of WordPress.
+* Made footnotes more mobile friendly (tap to open/close popup on touch devices).
 
 
 == Upgrade Notice ==
 
-= 1.4 =
-Only needed if you want to be able to use any text (not just numbers) as footnotes.
+= 2.1 =
+Security fix. Closes a CSRF vulnerability in the settings form. All users should upgrade.
 
 

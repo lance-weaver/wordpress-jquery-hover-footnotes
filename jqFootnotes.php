@@ -5,7 +5,7 @@ Plugin Name: JQuery Hover Footnotes
 Plugin URI: http://restoredisrael.org/blog/961/footnote-plugin-test-page/
 Description: Lets you add footnotes with qualifiers of your choosing, then dynamically displays them when you hover over (desktop) or tap (mobile).
 Author: Lance Weaver
-Version: 1.5
+Version: 2.1
 License: GPLv2
 */
 
@@ -17,16 +17,17 @@ see readme.txt for more licence info
 based on GNU code from YaFootnotes wordpress plugin. (c) stratosg, http://www.stratos.me
 see http://codex.wordpress.org/Administration_Menus for edit guidance
 
-CHANGELOG v1.5
-- Fixed deprecated PHP hash (#) comment syntax replaced with // or block comments
-- Replaced deprecated add_options() calls with proper is_admin() conditional
-- Replaced deprecated wp_enqueue_script/style hooks: now uses 'wp_enqueue_scripts' action
-- Used wp_nonce_field with proper action name (WP security requirement)
-- Escaped all output in the admin panel with esc_attr() / esc_html()
-- Added nonce verification on settings save for security
-- Mobile support: tap to open/close footnote popup
-- Desktop fix: clicking footnote ref mark now shows popup instead of scrolling page
-- Popup windows stay on screen on mobile (70% max width, scrollable vertically)
+CHANGELOG v2.1
+- Security fix: added nonce verification (check_admin_referer) and capability
+  check (current_user_can('manage_options')) before saving settings, closing
+  a CSRF hole that allowed unauthenticated option tampering via the settings form.
+- Escaped all output in the admin panel with esc_attr() / esc_html().
+- Fixed deprecated PHP hash (#) comment syntax replaced with // or block comments.
+- Replaced deprecated add_options() calls with proper is_admin() conditional.
+- Replaced deprecated wp_enqueue_script/style hooks: now uses 'wp_enqueue_scripts' action.
+- Mobile support: tap to open/close footnote popup.
+- Desktop fix: clicking footnote ref mark now shows popup instead of scrolling page.
+- Popup windows stay on screen on mobile (70% max width, scrollable vertically).
 */
 
 
@@ -178,14 +179,14 @@ function jqFootnotes_enqueue_assets() {
             'footnote_js',
             plugins_url( '/footnote-voodoo.js', __FILE__ ),
             array( 'jquery' ),
-            '1.5',
+            '2.1',
             true   // load in footer — avoids render-blocking and ensures DOM is ready
         );
         wp_enqueue_style(
             'footnote_css',
             plugins_url( '/footnote-voodoo.css', __FILE__ ),
             array(),
-            '1.5'
+            '2.1'
         );
     }
 }
