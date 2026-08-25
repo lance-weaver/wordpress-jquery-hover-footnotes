@@ -5,7 +5,7 @@ Tags: footnotes, jquery, popup, hover
 Requires at least: 2.8
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 2.3
+Stable tag: 2.4
 
 
 
@@ -35,7 +35,7 @@ This is my post and I want to add a footnote{{1}} in the text. By default it wil
 see the plugin webpage or the screenshots for examples.
 
 
-visit the sites page <a href='http://restoredisrael.org/blog/961/footnote-plugin-test-page/'>here</a>
+visit the sites page <a href='https://gatheredin.one/961/footnote-plugin-test-page/'>here</a>
 
 
 
@@ -76,7 +76,7 @@ stratos at <a href='http://www.stratos.me/wp-plugins/yafootnotes/'>YaFootnotes</
 == Contact ==
 
 Developed by Lance Weaver.
-To contact, leave a comment on the plugin <a href='http://restoredisrael.org/blog/961/footnote-plugin-test-page/'>website</a>
+To contact, leave a comment on the plugin <a href='https://gatheredin.one/961/footnote-plugin-test-page/'>website</a>
 
 
 
@@ -122,6 +122,10 @@ added a scrollbar.  For small popups, made popup box shrink to fit text.
 
 = 2.3 =
 * Updated the donation link to gatheredin.one and fixed a relative-URL bug on the admin panel's donate link.
+
+
+= 2.4 =
+* Updated the remaining plugin website links from restoredisrael.org to gatheredin.one (Plugin URI, admin panel link, readme site/contact links).
 
 
 == Upgrade Notice ==

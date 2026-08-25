@@ -2,10 +2,10 @@
 
 /*
 Plugin Name: JQuery Hover Footnotes
-Plugin URI: http://restoredisrael.org/blog/961/footnote-plugin-test-page/
+Plugin URI: https://gatheredin.one/961/footnote-plugin-test-page/
 Description: Lets you add footnotes with qualifiers of your choosing, then dynamically displays them when you hover over (desktop) or tap (mobile).
 Author: Lance Weaver
-Version: 2.3
+Version: 2.4
 License: GPLv2
 */
 
@@ -16,6 +16,11 @@ the Free Software Foundation; version 2 of the License.
 see readme.txt for more licence info
 based on GNU code from YaFootnotes wordpress plugin. (c) stratosg, http://www.stratos.me
 see http://codex.wordpress.org/Administration_Menus for edit guidance
+
+CHANGELOG v2.4
+- Updated the remaining Plugin URI / website links (site moved from
+  restoredisrael.org to gatheredin.one): Plugin URI header, admin panel
+  "Consult the website" link, readme site link, and readme Contact section.
 
 CHANGELOG v2.3
 - Updated the donation link (site moved from restoredisrael.org to gatheredin.one).
@@ -127,7 +132,7 @@ function jqFootnotes_options_subpanel() {
 
                 <h3>Important Notes</h3>
                 <ul>
-                    <li>Consult the <a href="http://restoredisrael.org/blog/961/footnote-plugin-test-page/" target="_blank">website</a> for instructions on how to create footnotes.</li>
+                    <li>Consult the <a href="https://gatheredin.one/961/footnote-plugin-test-page/" target="_blank">website</a> for instructions on how to create footnotes.</li>
                     <li>You can leave these as the default values. If footnotes stop working after a change, revert to the default.</li>
                 </ul>
 
@@ -198,14 +203,14 @@ function jqFootnotes_enqueue_assets() {
             'footnote_js',
             plugins_url( '/footnote-voodoo.js', __FILE__ ),
             array( 'jquery' ),
-            '2.3',
+            '2.4',
             true   // load in footer — avoids render-blocking and ensures DOM is ready
         );
         wp_enqueue_style(
             'footnote_css',
             plugins_url( '/footnote-voodoo.css', __FILE__ ),
             array(),
-            '2.3'
+            '2.4'
         );
     }
 }
